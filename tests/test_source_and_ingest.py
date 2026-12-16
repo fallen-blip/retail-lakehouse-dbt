@@ -13,6 +13,8 @@ def test_synthetic_source_has_the_mess_the_pipeline_must_handle():
     assert (df["Price"] <= 0).any()
     assert (df["Quantity"] == 0).any()
     assert df.duplicated().any()
+    key = ["Invoice", "StockCode", "InvoiceDate", "Quantity", "Price"]
+    assert (df.duplicated(key, keep=False) & ~df.duplicated(keep=False)).any()  # same line, other description
     descs = df.loc[df["StockCode"] == "85123A", "Description"].unique()
     assert len(descs) == 2  # a product that changes, for the snapshot
 

@@ -139,5 +139,8 @@ def synthetic_source(seed: int = 7, months: tuple[str, ...] = ("2010-01", "2010-
         rows.append(["A" + str(inv + 902), "B", "Adjust bad debt", 1, ts, -1500.0, None, "United Kingdom"])
         rows.append([str(inv + 903), "20001", "PRODUCT 1 GIFT", 3, ts, 0.0, "12001", "France"])  # free line
         rows.append(rows[-5])  # exact duplicate of a real line
+        # same line twice with two spellings of the description: both are real lines
+        twin = next(r for r in rows if r[4] >= start and r[1] not in ("85123A", "POST") and r[3] > 0)
+        rows.append([*twin[:2], twin[2] + " SET", *twin[3:]])
     df = pd.DataFrame(rows, columns=SOURCE_COLUMNS)
     return df.sort_values("InvoiceDate", kind="stable").reset_index(drop=True)

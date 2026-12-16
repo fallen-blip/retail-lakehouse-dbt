@@ -25,8 +25,10 @@ keyed as (
 )
 
 select
-    md5(concat_ws('|', invoice, stock_code, invoice_date, quantity, unit_price,
-                  coalesce(customer_id, ''), occurrence))       as line_key,
+    -- every column that defines a duplicate is in the key, so two lines that differ only
+    -- in description (it happens in the source) still get different keys
+    md5(concat_ws('|', invoice, coalesce(stock_code, ''), invoice_date, quantity, unit_price,
+                  coalesce(customer_id, ''), coalesce(description, ''), occurrence)) as line_key,
     *,
     case
         when stock_code is null                         then 'missing_stock_code'
