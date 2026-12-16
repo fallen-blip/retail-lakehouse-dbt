@@ -115,6 +115,19 @@ The `pipeline` workflow runs everything on the real data and commits the output 
 net sales by year and market, customer segments, an example product history and the timing and
 test counts for each monthly batch.
 
+From the latest run on the full data set (December 2009 to December 2011):
+
+- **Reconciliation**: 1,044,848 source lines = 1,027,016 lines in `fct_sales` + 17,832 in
+  quarantine, checked after each of the 25 monthly batches. 40 dbt tests per build, no failures.
+- **Quarantine by rule**: 11,812 exact duplicates, 3,393 negative quantities that are not
+  cancellations (stock adjustments), 2,626 zero or negative prices, 1 positive quantity on a
+  cancellation invoice.
+- **Sales**: net merchandise revenue of 18.9 million across 5,878 customers. The UK is about 85%
+  of it.
+- **Customers**: the 1,477 Champions (25% of customers) bring 70% of net revenue.
+- **Product history**: 4,707 products, 408 of them renamed at least once, 5,147 versions in all.
+  Each build takes 5 to 8 seconds on a GitHub runner.
+
 ## Tests
 
 - `tests/test_contract.py`: the landing contract (missing or extra columns, bad types,
