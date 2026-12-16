@@ -24,9 +24,10 @@ real data and commits the report in `results/`.
   that is not a cancellation, non-positive prices, missing codes) go to
   `silver.quarantine_transactions` with the rule that caught them. A dbt test checks after every
   batch that `bronze rows = fact rows + quarantined rows`.
-- **Slowly changing dimension (type 2)**: a dbt snapshot tracks product description and list
-  price changes month by month. Sales join to the product version that was valid on the invoice
-  date, so old sales keep their old description.
+- **Slowly changing dimension (type 2)**: a dbt snapshot tracks product description changes
+  month by month. Sales join to the product version that was valid on the invoice date, so old
+  sales keep their old description. Prices are kept in a separate monthly price mart (see the
+  design choices for why).
 - **Tests at every layer**: dbt generic and singular tests (uniqueness, relationships, accepted
   values, revenue reconciliation, no overlapping product versions, no sales in the future), a dbt
   unit test for the quarantine rules, and pytest for the Python side and the full pipeline.
@@ -55,10 +56,10 @@ flowchart LR
 | silver | `stg_transactions` (view) | Trimmed, renamed, typed. Flags cancellations (invoice starts with `C`) and merchandise (5-digit stock codes, plus a seed of known non-product codes such as postage and bank charges). |
 | silver | `int_transactions_classified` | Incremental by `_batch_id`. Stable `line_key` (hash of the line plus its occurrence number, so true duplicates stay visible) and `dq_reason` for lines that fail a rule. |
 | silver | `quarantine_transactions` | The lines with a `dq_reason`, kept for review. |
-| snapshots | `snap_products` | dbt snapshot, `check` strategy on description and list price, observed at the batch month. |
+| snapshots | `snap_products` | dbt snapshot, `check` strategy on description, observed at the batch month. |
 | gold | `fct_sales` | Grain: one good source line. Returns stay in with negative quantity, so sums give net sales. Incremental by `_batch_id`. |
 | gold | `dim_product`, `dim_customer`, `dim_date` | `dim_product` has one row per product version with `valid_from` / `valid_to`; guests map to a `GUEST` customer. |
-| gold | `mart_monthly_kpis`, `mart_weekly_product_demand`, `mart_customer_rfm` | Revenue, returns and orders by month and market; weekly units per product for forecasting; recency, frequency and value scores with named segments. |
+| gold | `mart_monthly_kpis`, `mart_weekly_product_demand`, `mart_customer_rfm`, `mart_product_monthly_price` | Revenue, returns and orders by month and market; weekly units per product for forecasting; recency, frequency and value scores with named segments; min, median and max price paid per product and month. |
 
 ### Design choices
 
@@ -71,6 +72,11 @@ flowchart LR
   matching the source. Keeping them with a reason makes the reconciliation test possible.
 - **Snapshot timestamps come from the data, not the clock.** The snapshot uses the batch month as
   `updated_at`, so replaying history gives the same validity dates every time.
+- **Price is not a slowly changing attribute here.** The first full run tracked price in the
+  snapshot too and produced about four versions per product. The cause was tiered pricing: the
+  same item sells at a retail and a wholesale price, so the most common price in a month flips
+  between tiers without anything having changed. The snapshot now tracks the description only,
+  and the spread of prices paid lives in `mart_product_monthly_price`.
 - **dbt runs in a subprocess.** The Python side and dbt both open the DuckDB file; running dbt as
   its own process avoids two writers in one process holding the file with different settings.
 

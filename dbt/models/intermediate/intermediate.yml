@@ -22,7 +22,7 @@ models:
       - name: dq_reason
         data_tests: [not_null]
   - name: int_product_attributes
-    description: Latest description and usual price per product, input to the product snapshot.
+    description: Latest description per product, input to the product snapshot.
     columns:
       - name: stock_code
         data_tests: [unique, not_null]

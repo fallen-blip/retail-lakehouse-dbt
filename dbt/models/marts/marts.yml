@@ -49,6 +49,16 @@ models:
     columns:
       - name: units_sold
         data_tests: [non_negative]
+  - name: mart_product_monthly_price
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [stock_code, month]
+    columns:
+      - name: min_price
+        data_tests: [non_negative]
+      - name: lines
+        data_tests: [not_null]
   - name: mart_monthly_kpis
     columns:
       - name: return_rate

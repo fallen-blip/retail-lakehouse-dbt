@@ -103,7 +103,7 @@ def synthetic_source(seed: int = 7, months: tuple[str, ...] = ("2010-01", "2010-
 
     It has cancellations, guest customers, postage and fee codes, zero and negative prices,
     stock adjustments, exact duplicates, and one product whose description and price change
-    between months (for the snapshot).
+    between months (for the snapshot and the price mart).
     """
     rng = np.random.default_rng(seed)
     products = {f"{20000 + i}": (f"PRODUCT {i} GIFT", round(float(rng.uniform(0.5, 9.0)), 2)) for i in range(25)}

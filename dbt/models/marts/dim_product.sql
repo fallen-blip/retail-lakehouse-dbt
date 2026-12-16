@@ -4,7 +4,6 @@ select
     dbt_scd_id                                                  as product_version_key,
     stock_code,
     description,
-    list_price,
     case
         when row_number() over (partition by stock_code order by dbt_valid_from) = 1
             then timestamp '1900-01-01'

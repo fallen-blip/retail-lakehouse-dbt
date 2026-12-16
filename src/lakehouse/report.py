@@ -68,7 +68,7 @@ def build_report(db_path: Path, out_dir: Path) -> dict:
                    round(100.0 * sum(net_revenue) / sum(sum(net_revenue)) over (), 1) as revenue_share_pct
             from gold.mart_customer_rfm group by 1 order by 3 desc""")
         h_cols, h_rows = _q(con, """
-            select stock_code, description, list_price, cast(valid_from as date) as valid_from,
+            select stock_code, description, cast(valid_from as date) as valid_from,
                    cast(valid_to as date) as valid_to
             from gold.dim_product
             where stock_code in (

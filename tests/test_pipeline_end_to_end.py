@@ -64,6 +64,22 @@ def test_snapshot_keeps_product_history_by_batch_month(built):
     assert str(versions[1][1]) == "2010-02-01" and versions[1][3]
 
 
+def test_price_change_is_in_the_price_mart_not_a_new_version(built):
+    settings, _ = built
+    rows = duckdb.connect(str(settings.db_path), read_only=True)
+    try:
+        prices = rows.execute("""
+            select strftime(month, '%Y-%m'), min_price, max_price
+            from gold.mart_product_monthly_price where stock_code = '85123A' order by month""").fetchall()
+        versions = rows.execute(
+            "select count(*) from gold.dim_product where stock_code = '85123A'").fetchone()[0]
+    finally:
+        rows.close()
+    assert prices[0] == ("2010-01", 2.55, 2.55)
+    assert prices[1][1:] == (2.95, 2.95)
+    assert versions == 2  # one per description, not one per price
+
+
 def test_sales_point_at_the_version_valid_on_their_date(built):
     settings, _ = built
     old, new = _one(settings.db_path, """
