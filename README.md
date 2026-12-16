@@ -44,7 +44,7 @@ flowchart LR
     D --> E[snapshots.snap_products<br/>SCD type 2]
     D --> F[gold<br/>fct_sales, dim_product,<br/>dim_customer, dim_date]
     E --> F
-    F --> G[marts<br/>monthly KPIs, weekly demand,<br/>customer RFM]
+    F --> G[marts<br/>monthly KPIs, weekly demand,<br/>customer RFM, monthly prices]
     G -->|rlh export / report| H[parquet exports,<br/>results/summary.md]
 ```
 
@@ -103,7 +103,7 @@ pytest -q                         # unit tests and full pipeline runs on the sam
 Explore the warehouse afterwards:
 
 ```bash
-duckdb data/warehouse.duckdb "select * from gold.mart_monthly_kpis order by month limit 12"
+duckdb data/warehouse.duckdb "select * from gold.mart_monthly_kpis order by year_month, market limit 12"
 ```
 
 Paths can be changed with `LAKEHOUSE_DATA_DIR`, `LAKEHOUSE_DB` and `LAKEHOUSE_RESULTS`.
