@@ -11,11 +11,11 @@ Written by `rlh report` on 2026-12-16.
 | quarantined rows | 17,832 |
 | batches | 25 |
 | products | 4,707 |
-| product versions | 19,108 |
-| products with history | 3,217 |
+| product versions | 5,147 |
+| products with history | 408 |
 | customers | 5,878 |
 | net revenue | 18,926,266.18 |
-| dbt tests per build | 37 |
+| dbt tests per build | 40 |
 | dbt test failures | 0 |
 
 Every bronze row ends up either in `fct_sales` or in quarantine; a dbt test checks this per batch.
@@ -46,39 +46,23 @@ Every bronze row ends up either in `fct_sales` or in quarantine; a dbt test chec
 
 | segment | customers | net_revenue | revenue_share_pct |
 |---|---|---|---|
-| Champions | 1,474 | 11,501,470.00 | 70.30 |
-| Loyal | 1,257 | 2,421,068.00 | 14.80 |
-| At risk | 779 | 1,413,298.00 | 8.60 |
-| Hibernating | 1,563 | 629,748.00 | 3.80 |
-| New or promising | 443 | 230,039.00 | 1.40 |
-| Needs attention | 336 | 164,398.00 | 1.00 |
+| Champions | 1,477 | 11,503,878.00 | 70.30 |
+| Loyal | 1,248 | 2,421,513.00 | 14.80 |
+| At risk | 785 | 1,423,115.00 | 8.70 |
+| Hibernating | 1,557 | 621,668.00 | 3.80 |
+| New or promising | 456 | 228,783.00 | 1.40 |
+| Needs attention | 329 | 161,062.00 | 1.00 |
 
 ## Product history example (SCD type 2)
 
 The product with the most versions in the snapshot:
 
-| stock_code | description | list_price | valid_from | valid_to |
-|---|---|---|---|---|
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.30 | 1900-01-01 | 2010-01-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2010-01-01 | 2010-03-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.21 | 2010-03-01 | 2010-04-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2010-04-01 | 2010-05-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.21 | 2010-05-01 | 2010-06-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2010-06-01 | 2010-07-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.21 | 2010-07-01 | 2010-08-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 0.85 | 2010-08-01 | 2010-09-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.21 | 2010-09-01 | 2010-10-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2010-10-01 | 2010-12-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.21 | 2010-12-01 | 2011-01-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.46 | 2011-01-01 | 2011-02-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2011-02-01 | 2011-03-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.13 | 2011-03-01 | 2011-04-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2011-04-01 | 2011-06-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.46 | 2011-06-01 | 2011-08-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2011-08-01 | 2011-10-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.13 | 2011-10-01 | 2011-11-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 2.10 | 2011-11-01 | 2011-12-01 |
-| 85170C | SET/6 EAU DE NIL BIRD T-LIGHTS | 4.13 | 2011-12-01 | 9999-12-31 |
+| stock_code | description | valid_from | valid_to |
+|---|---|---|---|
+| 20685 | RED SPOTTY COIR DOORMAT | 1900-01-01 | 2010-02-01 |
+| 20685 | DOOR MAT RED SPOT | 2010-02-01 | 2010-07-01 |
+| 20685 | DOORMAT RED SPOT | 2010-07-01 | 2010-10-01 |
+| 20685 | DOORMAT RED RETROSPOT | 2010-10-01 | 9999-12-31 |
 
 ## Batch runs
 
@@ -86,28 +70,28 @@ One `dbt build` per monthly batch, in order. Each build runs every model, snapsh
 
 | batch_id | load_status | rows_loaded | models_ok | tests_passed | tests_failed | load_s | dbt_s |
 |---|---|---|---|---|---|---|---|
-| 2009-12 | loaded | 45,228 | 12 | 37 | 0 | 0.30 | 4.30 |
-| 2010-01 | loaded | 31,555 | 12 | 37 | 0 | 0.30 | 4.70 |
-| 2010-02 | loaded | 29,388 | 12 | 37 | 0 | 0.20 | 5.10 |
-| 2010-03 | loaded | 41,511 | 12 | 37 | 0 | 0.20 | 5.20 |
-| 2010-04 | loaded | 34,057 | 12 | 37 | 0 | 0.20 | 4.80 |
-| 2010-05 | loaded | 35,323 | 12 | 37 | 0 | 0.20 | 4.90 |
-| 2010-06 | loaded | 39,983 | 12 | 37 | 0 | 0.20 | 4.90 |
-| 2010-07 | loaded | 33,383 | 12 | 37 | 0 | 0.20 | 5.00 |
-| 2010-08 | loaded | 33,306 | 12 | 37 | 0 | 0.20 | 5.60 |
-| 2010-09 | loaded | 42,091 | 12 | 37 | 0 | 0.20 | 5.30 |
-| 2010-10 | loaded | 59,098 | 12 | 37 | 0 | 0.60 | 6.30 |
-| 2010-11 | loaded | 78,015 | 12 | 37 | 0 | 0.30 | 5.50 |
-| 2010-12 | loaded | 42,481 | 12 | 37 | 0 | 0.20 | 5.30 |
-| 2011-01 | loaded | 35,147 | 12 | 37 | 0 | 0.30 | 5.70 |
-| 2011-02 | loaded | 27,707 | 12 | 37 | 0 | 0.30 | 6.00 |
-| 2011-03 | loaded | 36,748 | 12 | 37 | 0 | 0.20 | 5.50 |
-| 2011-04 | loaded | 29,916 | 12 | 37 | 0 | 0.20 | 5.40 |
-| 2011-05 | loaded | 37,030 | 12 | 37 | 0 | 0.30 | 5.70 |
-| 2011-06 | loaded | 36,874 | 12 | 37 | 0 | 0.20 | 5.50 |
-| 2011-07 | loaded | 39,518 | 12 | 37 | 0 | 0.30 | 5.80 |
-| 2011-08 | loaded | 35,284 | 12 | 37 | 0 | 0.20 | 5.50 |
-| 2011-09 | loaded | 50,226 | 12 | 37 | 0 | 0.50 | 6.90 |
-| 2011-10 | loaded | 60,742 | 12 | 37 | 0 | 0.30 | 6.30 |
-| 2011-11 | loaded | 84,711 | 12 | 37 | 0 | 0.50 | 6.50 |
-| 2011-12 | loaded | 25,526 | 12 | 37 | 0 | 0.10 | 6.00 |
+| 2009-12 | loaded | 45,228 | 13 | 40 | 0 | 0.30 | 4.90 |
+| 2010-01 | loaded | 31,555 | 13 | 40 | 0 | 0.20 | 5.00 |
+| 2010-02 | loaded | 29,388 | 13 | 40 | 0 | 0.30 | 5.50 |
+| 2010-03 | loaded | 41,511 | 13 | 40 | 0 | 0.20 | 5.30 |
+| 2010-04 | loaded | 34,057 | 13 | 40 | 0 | 0.20 | 5.10 |
+| 2010-05 | loaded | 35,323 | 13 | 40 | 0 | 0.30 | 5.50 |
+| 2010-06 | loaded | 39,983 | 13 | 40 | 0 | 0.20 | 5.40 |
+| 2010-07 | loaded | 33,383 | 13 | 40 | 0 | 0.20 | 5.50 |
+| 2010-08 | loaded | 33,306 | 13 | 40 | 0 | 0.30 | 5.80 |
+| 2010-09 | loaded | 42,091 | 13 | 40 | 0 | 0.20 | 5.70 |
+| 2010-10 | loaded | 59,098 | 13 | 40 | 0 | 0.60 | 7.10 |
+| 2010-11 | loaded | 78,015 | 13 | 40 | 0 | 0.40 | 6.30 |
+| 2010-12 | loaded | 42,481 | 13 | 40 | 0 | 0.30 | 5.90 |
+| 2011-01 | loaded | 35,147 | 13 | 40 | 0 | 0.30 | 6.30 |
+| 2011-02 | loaded | 27,707 | 13 | 40 | 0 | 0.40 | 6.70 |
+| 2011-03 | loaded | 36,748 | 13 | 40 | 0 | 0.20 | 6.00 |
+| 2011-04 | loaded | 29,916 | 13 | 40 | 0 | 0.20 | 6.20 |
+| 2011-05 | loaded | 37,030 | 13 | 40 | 0 | 0.30 | 6.40 |
+| 2011-06 | loaded | 36,874 | 13 | 40 | 0 | 0.20 | 6.20 |
+| 2011-07 | loaded | 39,518 | 13 | 40 | 0 | 0.30 | 6.50 |
+| 2011-08 | loaded | 35,284 | 13 | 40 | 0 | 0.20 | 6.30 |
+| 2011-09 | loaded | 50,226 | 13 | 40 | 0 | 0.50 | 7.60 |
+| 2011-10 | loaded | 60,742 | 13 | 40 | 0 | 0.40 | 7.00 |
+| 2011-11 | loaded | 84,711 | 13 | 40 | 0 | 0.40 | 7.10 |
+| 2011-12 | loaded | 25,526 | 13 | 40 | 0 | 0.20 | 6.80 |

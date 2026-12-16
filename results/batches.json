@@ -4,274 +4,274 @@
     "load_status": "loaded",
     "rows_loaded": 45228,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.26,
-    "dbt_seconds": 4.35
+    "load_seconds": 0.34,
+    "dbt_seconds": 4.86
   },
   {
     "batch_id": "2010-01",
     "load_status": "loaded",
     "rows_loaded": 31555,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.26,
-    "dbt_seconds": 4.7
+    "load_seconds": 0.21,
+    "dbt_seconds": 5.01
   },
   {
     "batch_id": "2010-02",
     "load_status": "loaded",
     "rows_loaded": 29388,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.22,
-    "dbt_seconds": 5.06
+    "load_seconds": 0.28,
+    "dbt_seconds": 5.48
   },
   {
     "batch_id": "2010-03",
     "load_status": "loaded",
     "rows_loaded": 41511,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.21,
-    "dbt_seconds": 5.2
+    "load_seconds": 0.24,
+    "dbt_seconds": 5.32
   },
   {
     "batch_id": "2010-04",
     "load_status": "loaded",
     "rows_loaded": 34057,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.17,
-    "dbt_seconds": 4.76
+    "load_seconds": 0.21,
+    "dbt_seconds": 5.11
   },
   {
     "batch_id": "2010-05",
     "load_status": "loaded",
     "rows_loaded": 35323,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.24,
-    "dbt_seconds": 4.94
+    "load_seconds": 0.28,
+    "dbt_seconds": 5.52
   },
   {
     "batch_id": "2010-06",
     "load_status": "loaded",
     "rows_loaded": 39983,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.2,
-    "dbt_seconds": 4.93
+    "load_seconds": 0.24,
+    "dbt_seconds": 5.38
   },
   {
     "batch_id": "2010-07",
     "load_status": "loaded",
     "rows_loaded": 33383,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
     "load_seconds": 0.21,
-    "dbt_seconds": 5.03
+    "dbt_seconds": 5.49
   },
   {
     "batch_id": "2010-08",
     "load_status": "loaded",
     "rows_loaded": 33306,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.24,
-    "dbt_seconds": 5.6
+    "load_seconds": 0.27,
+    "dbt_seconds": 5.78
   },
   {
     "batch_id": "2010-09",
     "load_status": "loaded",
     "rows_loaded": 42091,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.23,
-    "dbt_seconds": 5.25
+    "load_seconds": 0.24,
+    "dbt_seconds": 5.68
   },
   {
     "batch_id": "2010-10",
     "load_status": "loaded",
     "rows_loaded": 59098,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.56,
-    "dbt_seconds": 6.31
+    "load_seconds": 0.61,
+    "dbt_seconds": 7.14
   },
   {
     "batch_id": "2010-11",
     "load_status": "loaded",
     "rows_loaded": 78015,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.34,
-    "dbt_seconds": 5.54
+    "load_seconds": 0.41,
+    "dbt_seconds": 6.33
   },
   {
     "batch_id": "2010-12",
     "load_status": "loaded",
     "rows_loaded": 42481,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.21,
-    "dbt_seconds": 5.35
+    "load_seconds": 0.25,
+    "dbt_seconds": 5.91
   },
   {
     "batch_id": "2011-01",
     "load_status": "loaded",
     "rows_loaded": 35147,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.26,
-    "dbt_seconds": 5.68
+    "load_seconds": 0.3,
+    "dbt_seconds": 6.32
   },
   {
     "batch_id": "2011-02",
     "load_status": "loaded",
     "rows_loaded": 27707,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.3,
-    "dbt_seconds": 5.97
+    "load_seconds": 0.37,
+    "dbt_seconds": 6.66
   },
   {
     "batch_id": "2011-03",
     "load_status": "loaded",
     "rows_loaded": 36748,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.19,
-    "dbt_seconds": 5.52
+    "load_seconds": 0.22,
+    "dbt_seconds": 6.02
   },
   {
     "batch_id": "2011-04",
     "load_status": "loaded",
     "rows_loaded": 29916,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.16,
-    "dbt_seconds": 5.4
+    "load_seconds": 0.19,
+    "dbt_seconds": 6.24
   },
   {
     "batch_id": "2011-05",
     "load_status": "loaded",
     "rows_loaded": 37030,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.27,
-    "dbt_seconds": 5.72
+    "load_seconds": 0.28,
+    "dbt_seconds": 6.41
   },
   {
     "batch_id": "2011-06",
     "load_status": "loaded",
     "rows_loaded": 36874,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.19,
-    "dbt_seconds": 5.49
+    "load_seconds": 0.22,
+    "dbt_seconds": 6.2
   },
   {
     "batch_id": "2011-07",
     "load_status": "loaded",
     "rows_loaded": 39518,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.25,
-    "dbt_seconds": 5.81
+    "load_seconds": 0.27,
+    "dbt_seconds": 6.53
   },
   {
     "batch_id": "2011-08",
     "load_status": "loaded",
     "rows_loaded": 35284,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.19,
-    "dbt_seconds": 5.47
+    "load_seconds": 0.22,
+    "dbt_seconds": 6.34
   },
   {
     "batch_id": "2011-09",
     "load_status": "loaded",
     "rows_loaded": 50226,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.46,
-    "dbt_seconds": 6.87
+    "load_seconds": 0.54,
+    "dbt_seconds": 7.6
   },
   {
     "batch_id": "2011-10",
     "load_status": "loaded",
     "rows_loaded": 60742,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.33,
-    "dbt_seconds": 6.31
+    "load_seconds": 0.39,
+    "dbt_seconds": 6.98
   },
   {
     "batch_id": "2011-11",
     "load_status": "loaded",
     "rows_loaded": 84711,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.48,
-    "dbt_seconds": 6.5
+    "load_seconds": 0.44,
+    "dbt_seconds": 7.12
   },
   {
     "batch_id": "2011-12",
     "load_status": "loaded",
     "rows_loaded": 25526,
     "dbt_success": true,
-    "models_ok": 12,
-    "tests_passed": 37,
+    "models_ok": 13,
+    "tests_passed": 40,
     "tests_failed": 0,
-    "load_seconds": 0.14,
-    "dbt_seconds": 6.03
+    "load_seconds": 0.17,
+    "dbt_seconds": 6.82
   }
 ]
