@@ -1,0 +1,15 @@
+version: 2
+seeds:
+  - name: stock_code_overrides
+    description: >
+      Codes that the default rule (a merchandise code starts with five digits) gets wrong:
+      postage, fees, manual adjustments and test codes. Kept as a seed so a planner can
+      review and extend the list without touching SQL.
+    config:
+      column_types:
+        stock_code: varchar
+        is_merchandise: boolean
+        reason: varchar
+    columns:
+      - name: stock_code
+        data_tests: [unique, not_null]

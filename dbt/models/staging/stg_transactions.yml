@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: stg_transactions
+    description: Bronze lines with cleaned codes, a merchandise flag and a cancellation flag.
+    columns:
+      - name: source_line_key
+        description: Hash of batch and source row. Unique per bronze row.
+        data_tests: [unique, not_null]
+      - name: is_merchandise
+        description: True for products; false for postage, fees, adjustments and test codes.
+        data_tests: [not_null]

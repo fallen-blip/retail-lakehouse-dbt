@@ -1,0 +1,17 @@
+version: 2
+sources:
+  - name: bronze
+    schema: bronze
+    description: Raw monthly batches as loaded by the Python ingest step, typed but otherwise untouched.
+    tables:
+      - name: raw_transactions
+        loaded_at_field: _loaded_at
+        columns:
+          - name: _batch_id
+            data_tests: [not_null]
+          - name: _source_row
+            data_tests: [not_null]
+  - name: ops
+    schema: ops
+    tables:
+      - name: load_audit

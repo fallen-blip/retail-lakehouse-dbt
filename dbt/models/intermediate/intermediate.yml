@@ -1,0 +1,59 @@
+version: 2
+models:
+  - name: int_transactions_classified
+    description: >
+      Every staged line with a stable business key (line_key) and a data quality verdict.
+      Incremental: each run processes only batches loaded since the last run, and replaces
+      whole batches, so a restated month never leaves stale rows behind.
+    columns:
+      - name: line_key
+        data_tests: [unique, not_null]
+      - name: dq_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [missing_stock_code, exact_duplicate, zero_quantity, non_positive_price,
+                         negative_qty_not_cancellation, positive_qty_on_cancellation]
+  - name: quarantine_transactions
+    description: Lines that failed a rule, kept for review.
+    columns:
+      - name: line_key
+        data_tests: [unique, not_null]
+      - name: dq_reason
+        data_tests: [not_null]
+  - name: int_product_attributes
+    description: Latest description and usual price per product, input to the product snapshot.
+    columns:
+      - name: stock_code
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: dq_rules_classify_each_kind_of_bad_line
+    description: Each rule fires on the line it is meant for, and good sales and returns pass.
+    model: int_transactions_classified
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('stg_transactions')
+        format: csv
+        rows: |
+          invoice,stock_code,description,quantity,invoice_date,unit_price,customer_id,is_cancellation,_source_row,_batch_id
+          1001,85123A,HEART,6,2010-01-04 10:00:00,2.55,12000,false,1,2010-01
+          1001,85123A,HEART,6,2010-01-04 10:00:00,2.55,12000,false,2,2010-01
+          C1002,85123A,HEART,-2,2010-01-05 10:00:00,2.55,12000,true,3,2010-01
+          1003,22000,check,-12,2010-01-06 10:00:00,1.00,,false,4,2010-01
+          1004,21000,X,0,2010-01-06 10:00:00,1.00,,false,5,2010-01
+          A1005,B,Adjust bad debt,1,2010-01-06 10:00:00,-1500.0,,false,6,2010-01
+          C1006,21000,X,3,2010-01-07 10:00:00,1.00,12001,true,7,2010-01
+    expect:
+      format: csv
+      rows: |
+        _source_row,dq_reason
+        1,
+        2,exact_duplicate
+        3,
+        4,negative_qty_not_cancellation
+        5,zero_quantity
+        6,non_positive_price
+        7,positive_qty_on_cancellation

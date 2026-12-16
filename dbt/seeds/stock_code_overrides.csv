@@ -1,0 +1,17 @@
+stock_code,is_merchandise,reason
+POST,false,postage
+DOT,false,dotcom postage
+C2,false,carriage
+M,false,manual adjustment
+D,false,discount
+S,false,samples
+B,false,bad debt adjustment
+CRUK,false,charity commission
+PADS,false,pads to match all cushions
+BANK CHARGES,false,bank charges
+AMAZONFEE,false,marketplace fee
+ADJUST,false,manual adjustment
+ADJUST2,false,manual adjustment
+TEST001,false,test code
+TEST002,false,test code
+SP1002,false,special product

@@ -1,0 +1,34 @@
+name: retail_lakehouse
+version: "1.0.0"
+config-version: 2
+profile: retail_lakehouse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  retail_lakehouse:
+    staging:
+      +schema: silver
+      +materialized: view
+    intermediate:
+      +schema: silver
+    marts:
+      +schema: gold
+      +materialized: table
+
+seeds:
+  retail_lakehouse:
+    +schema: ref
+
+snapshots:
+  retail_lakehouse:
+    +schema: snapshots
+
+flags:
+  send_anonymous_usage_stats: false

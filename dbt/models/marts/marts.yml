@@ -1,0 +1,64 @@
+version: 2
+models:
+  - name: fct_sales
+    description: >
+      One row per good source line. Returns stay in with negative quantity and revenue.
+      Each line points at the product version valid on its invoice date.
+    columns:
+      - name: line_key
+        data_tests: [unique, not_null]
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+              config:
+                where: "not is_return"
+      - name: product_version_key
+        description: Null only for non-merchandise lines (postage, fees).
+        data_tests:
+          - not_null:
+              config:
+                where: "is_merchandise and not is_return"
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_version_key
+      - name: unit_price
+        data_tests: [non_negative]
+  - name: dim_product
+    description: Product versions (SCD type 2) from the snapshot.
+    columns:
+      - name: product_version_key
+        data_tests: [unique, not_null]
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: mart_weekly_product_demand
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [week_start, stock_code]
+    columns:
+      - name: units_sold
+        data_tests: [non_negative]
+  - name: mart_monthly_kpis
+    columns:
+      - name: return_rate
+        data_tests: [non_negative]
+  - name: mart_customer_rfm
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]
+      - name: segment
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Champions, Loyal, New or promising, At risk, Hibernating, Needs attention]
