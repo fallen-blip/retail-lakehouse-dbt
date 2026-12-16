@@ -1,0 +1,13 @@
+{
+  "bronze_rows": 1044848,
+  "fact_rows": 1027016,
+  "quarantined_rows": 17832,
+  "batches": 25,
+  "products": 4707,
+  "product_versions": 19108,
+  "products_with_history": 3217,
+  "customers": 5878,
+  "net_revenue": 18926266.18,
+  "dbt_tests_per_build": 37,
+  "dbt_test_failures": 0
+}
